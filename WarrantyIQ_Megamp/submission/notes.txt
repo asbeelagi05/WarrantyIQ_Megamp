@@ -1,0 +1,127 @@
+WarrantyIQ — Battery Warranty Operations & Quality Intelligence
+Megamp Technical Internship Assessment | Submission Notes
+========================================================================
+
+1. OVERVIEW
+-----------
+WarrantyIQ is a standalone browser-based battery warranty operations and
+quality intelligence proof of concept built with semantic HTML5, CSS3,
+and Vanilla JavaScript. It runs offline directly from a file:// URL with
+zero external dependencies, build steps, or live backend services.
+
+2. IMPLEMENTED FEATURES
+-----------------------
+- Core Dashboard & Claims Workflow:
+  * 15 initial fictional warranty claims (New: 4, Inspection: 5,
+    Approved: 4, Rejected: 2) carrying all 6 mandatory fields (claimNo,
+    serial, model, city, date, status).
+  * 5 clickable summary cards computed over the full dataset regardless
+    of active search/filter state.
+  * Case-insensitive, whitespace-trimmed search by claim number or
+    battery serial, multi-facet filters (status, focus, batch, model,
+    city, root cause, technician, sort), and RFC-4180 CSV export
+    (including spreadsheet formula-injection neutralization).
+  * End-to-End Intake & Warranty Eligibility Engine: "+ New Claim" modal
+    with auto-generated sequential claim numbers, repeated-serial
+    warning, required customer/dealer/symptom fields, model-based demo
+    warranty term lookup (leap-year and month-end UTC date math),
+    explanatory eligibility outcomes (Within Warranty, Warranty Expired,
+    Verification Required, Insufficient Information), and manager-only
+    eligibility overrides without automatic approval/rejection.
+  * Enforced state transitions (New -> Inspection -> Approved/Rejected),
+    required decision justifications (>=5 chars) for both approval and
+    rejection, terminal state locking, and safeguards blocking final
+    authorization or inspection completion while tests are In Progress.
+- Accountability, Testing, Root Cause & Access Governance:
+  * Administrator-Controlled Authentication & Session Security:
+    - Public registration / sign-up and public password recovery are
+      disabled; login displays: "Forgot your password? Contact your
+      authorized system administrator."
+    - 8 bootstrap accounts (1 System Administrator ADM-001 + 7
+      operational employees EMP-001..EMP-007) authenticated against
+      salted iterated SHA-256 credential hashes (browser CSPRNG used for
+      salts, tokens, and one-time temporary passwords).
+    - Strict role separation: System Administrator (ADM-001) manages
+      account creation, roles, password resets, unlocks, disabling,
+      reactivation, and session revocation, without warranty claim
+      approval authority; delegated Warranty Managers can manage
+      subordinate operational roles only (no admins, peer managers,
+      or self-promotion), enforced in core logic.
+    - Employee Access workspace for admins/managers with KPI summary,
+      search, role/status filters, immutable non-reused IDs, temporary
+      password one-time reveal + forced change on first login,
+      inactivity lock, failed-login lockout, reassignment warning when
+      disabling techs with pending claims, preserved historical records,
+      and full Employee Access Audit History (zero secrets/hashes).
+  * 5-tab Battery Service Passport (Overview, Technical Tests, Quality
+    & Root Cause, Process Timeline, Activity History) plus Print Report
+    (clean @media print A4 inspection sheet): live In-Progress timers,
+    explicit test cancellation, inspection completion & reopening,
+    structured Root Cause Analysis, QA start/complete review sessions,
+    and post-decision Service Fulfilment tracking (keeping official
+    Approved/Rejected claim statuses untouched).
+  * Quality Intelligence & System Diagnostics: batch cluster signals
+    (>=3 claims), repeated serial detection, model counts, Root Cause
+    Intelligence, Technician Assignment & Workload Overview (non-ranking),
+    Process Efficiency stage averages, live runtime checks, versioned
+    localStorage (v5 with automatic v2->v3->v4->v5 migration), and Reset Demo.
+
+3. DOCUMENTED EVALUATION CREDENTIALS (PROTOTYPE DEMO ONLY)
+----------------------------------------------------------
+WARNING: These publicly documented credentials are strictly for offline
+prototype evaluation and MUST NOT be represented as real secure passwords.
+Reset Demo restores all 8 accounts, initial passwords, and 15 claims:
+
+  Employee ID | Role                  | Demo Name      | Password
+  ------------+-----------------------+----------------+-------------
+  ADM-001     | System Administrator  | Vikram Sethi   | Admin@2026!
+  EMP-001     | Service Executive     | Aarav Kulkarni | Megamp@2026!
+  EMP-002     | Service Executive     | Divya Shetty   | Megamp@2026!
+  EMP-003     | Inspection Technician | Rohan Deshmukh | Megamp@2026!
+  EMP-004     | Inspection Technician | Karthik Hegde  | Megamp@2026!
+  EMP-005     | Testing Engineer      | Meera Nair     | Megamp@2026!
+  EMP-006     | Quality Engineer      | Suresh Bhat    | Megamp@2026!
+  EMP-007     | Warranty Manager      | Ananya Rao     | Megamp@2026!
+
+4. FICTIONAL DATA & DEMONSTRATION ASSUMPTIONS
+---------------------------------------------
+- All 15 claims, cities, findings, employee records, synthetic batch IDs
+  (SYN-BATCH-*), and test measurements are fictional demonstration data.
+- Battery model codes (MV12100TT, MV12150TT, MV12200TT, MS12150TT,
+  MS12200TT, MVAT100) are referenced from publicly visible product
+  listings on megamp.in.
+- Ageing bands (0-3d Normal, 4-7d Attention, 8+d Overdue), the batch
+  threshold (>=3 claims), and demo warranty policy terms (24-48 months)
+  are demonstration rules, not official Megamp policies or SLAs. Model
+  and root-cause metrics show raw claim counts, not failure rates;
+  technician workload counts do not rank employee performance.
+
+5. PROTOTYPE LIMITATIONS
+------------------------
+- Browser-only prototype: no backend server, database, multi-user sync,
+  or cryptographic server authentication/RBAC enforcement. Client-side
+  login checks and browser localStorage cannot prevent intentional local
+  impersonation, DevTools tampering, or direct localStorage modification.
+- Session revocation & inactivity limits: cross-tab updates rely on
+  best-effort browser storage events; session revocation across separate
+  devices, separate browser profiles, or isolated file:// contexts cannot
+  be guaranteed without the proposed server backend.
+- Automated E2E tests ran in headless Microsoft Edge on Windows; manual
+  cross-browser and screen-reader testing were not conducted.
+
+6. FUTURE PRODUCTION IMPROVEMENTS
+---------------------------------
+- Implement the proposed FastAPI + PostgreSQL backend (proposal.pdf)
+  with OIDC/JWT + Argon2id authentication, server-generated UTC
+  timestamps, server-enforced employee provisioning and session revocation,
+  append-only audit tables, and optimistic locking (version).
+- Integrate verified ERP manufacturing lots, dispatch records, warranty
+  eligibility rules, photo/test attachments, and benchmarked analytics.
+
+7. AI TOOLS USED (HONEST DISCLOSURE)
+------------------------------------
+- ChatGPT: Requirement structuring, architecture planning, and initial
+  specification authoring.
+- Google Antigravity (Gemini): Standalone HTML/CSS/JS implementation,
+  reportlab PDF generation, Node.js and headless Edge regression test
+  authoring, screenshot inspection, and documentation updates.
